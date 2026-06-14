@@ -37,5 +37,20 @@ services:
       postgres:
         condition: service_healthy
 
+
+  frontend:
+    build:
+      context: ./frontend-reactjs
+      dockerfile: Dockerfile
+      args:
+        REACT_APP_API_URL: /api
+    image: task-manager-frontend:local
+    container_name: task-manager-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
 volumes:
   postgres_data:
